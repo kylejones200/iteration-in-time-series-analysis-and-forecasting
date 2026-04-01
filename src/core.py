@@ -33,7 +33,7 @@ def calculate_iteration_metrics(forecasts: List[np.ndarray], actual: np.ndarray)
     return metrics
 
 def plot_iteration_results(data: pd.Series, forecasts: List[np.ndarray], title: str, output_path: Path):
- """Plot iteration results """
+    """Plot iteration results """
     fig, ax = plt.subplots(figsize=(10, 6))
     
     ax.plot(data.values, label="Historical Data", color="#4A90A4", linewidth=1.2)
