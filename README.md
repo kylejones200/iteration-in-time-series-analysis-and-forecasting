@@ -1,13 +1,44 @@
-# Iteration in Time Series Analysis and Forecasting
+# Iteration in Time Series Analysis
 
-**Published:** 2025-03-23
-**Medium:** [https://medium.com/@kyle-t-jones/iteration-in-time-series-analysis-and-forecasting-a8eb17f37d52](https://medium.com/@kyle-t-jones/iteration-in-time-series-analysis-and-forecasting-a8eb17f37d52)
+This project demonstrates iterative approaches to time series analysis and forecasting.
 
-## About
+## Article
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
+Medium article: [Iteration of Time Series Analysis and Forecasting](https://medium.com/@kylejones_47003/iteratiation-of-time-series-analysis-and-forecasting-a8eb17f37d52)
 
-## Files
+## Project Structure
 
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
+```
+.
+├── README.md           # This file
+├── main.py            # Main entry point
+├── config.yaml        # Configuration file
+├── requirements.txt   # Python dependencies
+├── src/               # Core functions
+│   ├── core.py        # Iterative analysis functions
+│   └── plotting.py    # Tufte-style plotting utilities
+├── tests/             # Unit tests
+├── data/              # Data files
+└── images/            # Generated plots and figures
+```
+
+## Configuration
+
+Edit `config.yaml` to customize:
+- Data source or synthetic generation
+- Number of iterations
+- Forecast horizon
+- Output settings
+
+## Iterative Methods
+
+Iterative approaches:
+- Refine forecasts through multiple iterations
+- Incorporate feedback from previous predictions
+- Improve accuracy over time
+
+## Caveats
+
+- By default, generates synthetic time series data.
+- Iteration strategy depends on the specific problem.
+- Convergence criteria should be defined for production use.
