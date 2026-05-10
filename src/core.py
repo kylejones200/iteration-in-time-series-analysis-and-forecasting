@@ -32,23 +32,24 @@ def calculate_iteration_metrics(forecasts: List[np.ndarray], actual: np.ndarray)
             metrics.append({'iteration': i+1, 'mse': mse})
     return metrics
 
-def plot_iteration_results(data: pd.Series, forecasts: List[np.ndarray], title: str, output_path: Path):
+def plot_iteration_results(data: pd.Series, forecasts: List[np.ndarray], title: str, output_path: Path, plot: bool = False):
     """Plot iteration results """
-    fig, ax = plt.subplots(figsize=(10, 6))
+    if plot:
+        fig, ax = plt.subplots(figsize=(10, 6))
     
-    ax.plot(data.values, label="Historical Data", color="#4A90A4", linewidth=1.2)
+        ax.plot(data.values, label="Historical Data", color="#4A90A4", linewidth=1.2)
     
-    colors = ["#D4A574", "#8B6F9E", "#A8C5A0", "#E8A87C", "#95B8D1"]
-    for i, forecast in enumerate(forecasts):
-        start_idx = len(data)
-        x_range = range(start_idx, start_idx + len(forecast))
-        ax.plot(x_range, forecast, label=f"Iteration {i+1}", 
-               color=colors[i % len(colors)], linewidth=1.2, alpha=0.7)
+        colors = ["#D4A574", "#8B6F9E", "#A8C5A0", "#E8A87C", "#95B8D1"]
+        for i, forecast in enumerate(forecasts):
+            start_idx = len(data)
+            x_range = range(start_idx, start_idx + len(forecast))
+            ax.plot(x_range, forecast, label=f"Iteration {i+1}", 
+                   color=colors[i % len(colors)], linewidth=1.2, alpha=0.7)
     
-    ax.set_xlabel("Time")
-    ax.set_ylabel("Value")
-    ax.legend(loc='best')
+        ax.set_xlabel("Time")
+        ax.set_ylabel("Value")
+        ax.legend(loc='best')
     
-    plt.savefig(output_path, dpi=100, bbox_inches="tight")
-    plt.close()
+        plt.savefig(output_path, dpi=100, bbox_inches="tight")
+        plt.close()
 
