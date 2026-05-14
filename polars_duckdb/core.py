@@ -22,7 +22,7 @@ def iterative_forecast(
     for _ in range(n_iterations):
         tail = current.tail(horizon).to_numpy()
         forecast = tail + rng.normal(0, 0.1, horizon)
-        forecasts.append(forecast)
+        pd.concat([forecasts, forecast])
         current = pl.concat([current, pl.Series(current.name, forecast)])
 
     return forecasts
