@@ -8,12 +8,11 @@ import polars as pl
 import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
-from typing import List, Dict
 
 
 def iterative_forecast(
     data: pl.Series, n_iterations: int = 5, horizon: int = 10
-) -> List[np.ndarray]:
+) -> list[np.ndarray]:
     """Extend the series iteratively; each pass appends a noisy copy of its tail."""
     rng = np.random.default_rng(0)
     forecasts = []
@@ -29,13 +28,13 @@ def iterative_forecast(
 
 
 def calculate_iteration_metrics(
-    forecasts: List[np.ndarray], actual: np.ndarray
-) -> List[Dict]:
+    forecasts: list[np.ndarray], actual: np.ndarray
+) -> list[dict]:
     """MSE per iteration — computed via DuckDB, no sklearn needed."""
     metrics = []
     for i, forecast in enumerate(forecasts):
         n = min(len(forecast), len(actual))
-        df = pl.DataFrame({
+        pl.DataFrame({
             "actual":    actual[:n].tolist(),
             "predicted": forecast[:n].tolist(),
         })
@@ -48,7 +47,7 @@ def calculate_iteration_metrics(
 
 def plot_iteration_results(
     data: pl.Series,
-    forecasts: List[np.ndarray],
+    forecasts: list[np.ndarray],
     title: str,
     output_path: Path,
 ):

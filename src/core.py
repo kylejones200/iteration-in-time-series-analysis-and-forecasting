@@ -3,7 +3,6 @@
 import numpy as np
 import pandas as pd
 from pathlib import Path
-from typing import List, Dict
 from sklearn.metrics import mean_squared_error
 import matplotlib.pyplot as plt
 import logging
@@ -11,7 +10,7 @@ import logging
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(message)s')
 
-def iterative_forecast(data: pd.Series, n_iterations: int = 5, horizon: int = 10) -> List[np.ndarray]:
+def iterative_forecast(data: pd.Series, n_iterations: int = 5, horizon: int = 10) -> list[np.ndarray]:
     """Perform iterative forecasting with refinement."""
     forecasts = []
     current_data = data.copy()
@@ -23,7 +22,7 @@ def iterative_forecast(data: pd.Series, n_iterations: int = 5, horizon: int = 10
     
     return forecasts
 
-def calculate_iteration_metrics(forecasts: List[np.ndarray], actual: np.ndarray) -> Dict:
+def calculate_iteration_metrics(forecasts: list[np.ndarray], actual: np.ndarray) -> dict:
     """Calculate metrics for each iteration."""
     metrics = []
     for i, forecast in enumerate(forecasts):
@@ -32,7 +31,7 @@ def calculate_iteration_metrics(forecasts: List[np.ndarray], actual: np.ndarray)
             metrics.append({'iteration': i+1, 'mse': mse})
     return metrics
 
-def plot_iteration_results(data: pd.Series, forecasts: List[np.ndarray], title: str, output_path: Path, plot: bool = False):
+def plot_iteration_results(data: pd.Series, forecasts: list[np.ndarray], title: str, output_path: Path, plot: bool = False):
     """Plot iteration results """
     if plot:
         fig, ax = plt.subplots(figsize=(10, 6))
