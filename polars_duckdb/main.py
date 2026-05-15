@@ -2,15 +2,17 @@
 """Iterative forecasting — Polars + DuckDB rewrite (no sklearn)."""
 
 import argparse
-import yaml
 import logging
-import numpy as np
-import polars as pl
 from pathlib import Path
 
-from core import iterative_forecast, calculate_iteration_metrics, plot_iteration_results
+import numpy as np
+import polars as pl
+import yaml
+from core import calculate_iteration_metrics, iterative_forecast, plot_iteration_results
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
+)
 
 
 def load_config(config_path: Path = None) -> dict:
@@ -21,14 +23,20 @@ def load_config(config_path: Path = None) -> dict:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Iterative forecasting — Polars + DuckDB")
+    parser = argparse.ArgumentParser(
+        description="Iterative forecasting — Polars + DuckDB"
+    )
     parser.add_argument("--config", type=Path, default=None)
     parser.add_argument("--data-path", type=Path, default=None)
     parser.add_argument("--output-dir", type=Path, default=None)
     args = parser.parse_args()
 
     config = load_config(args.config)
-    output_dir = Path(args.output_dir) if args.output_dir else Path(config["output"]["figures_dir"])
+    output_dir = (
+        Path(args.output_dir)
+        if args.output_dir
+        else Path(config["output"]["figures_dir"])
+    )
     output_dir.mkdir(exist_ok=True)
 
     if args.data_path and args.data_path.exists():
@@ -53,7 +61,8 @@ def main():
         logging.info(f"Iteration {m['iteration']}: MSE = {m['mse']:.4f}")
 
     plot_iteration_results(
-        data, forecasts,
+        data,
+        forecasts,
         "Iterative Time Series Forecasting",
         output_dir / "iteration_results.png",
     )

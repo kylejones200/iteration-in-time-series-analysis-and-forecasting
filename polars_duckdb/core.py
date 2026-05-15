@@ -3,11 +3,12 @@
 calculate_iteration_metrics replaces sklearn.metrics.mean_squared_error with DuckDB SQL.
 """
 
-import duckdb
-import polars as pl
-import numpy as np
-import matplotlib.pyplot as plt
 from pathlib import Path
+
+import duckdb
+import matplotlib.pyplot as plt
+import numpy as np
+import polars as pl
 
 
 def iterative_forecast(
@@ -34,10 +35,12 @@ def calculate_iteration_metrics(
     metrics = []
     for i, forecast in enumerate(forecasts):
         n = min(len(forecast), len(actual))
-        pl.DataFrame({
-            "actual":    actual[:n].tolist(),
-            "predicted": forecast[:n].tolist(),
-        })
+        pl.DataFrame(
+            {
+                "actual": actual[:n].tolist(),
+                "predicted": forecast[:n].tolist(),
+            }
+        )
         mse = duckdb.sql(
             "SELECT AVG(POWER(actual - predicted, 2)) AS mse FROM df"
         ).pl()[0, "mse"]
@@ -61,8 +64,14 @@ def plot_iteration_results(
         start = len(historical)
         for i, forecast in enumerate(forecasts):
             x = range(start, start + len(forecast))
-            ax.plot(x, forecast, label=f"Iteration {i + 1}",
-                    color=colors[i % len(colors)], linewidth=1.2, alpha=0.7)
+            ax.plot(
+                x,
+                forecast,
+                label=f"Iteration {i + 1}",
+                color=colors[i % len(colors)],
+                linewidth=1.2,
+                alpha=0.7,
+            )
 
         ax.set_xlabel("Time")
         ax.set_ylabel("Value")
