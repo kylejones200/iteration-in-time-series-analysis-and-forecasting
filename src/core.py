@@ -21,7 +21,7 @@ def iterative_forecast(
 
     for i in range(n_iterations):
         forecast = current_data[-horizon:].values + np.random.normal(0, 0.1, horizon)
-        pd.concat([forecasts, forecast])
+        forecasts.append(forecast)
         current_data = pd.concat([current_data, pd.Series(forecast)])
 
     return forecasts
