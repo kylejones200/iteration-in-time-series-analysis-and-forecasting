@@ -15,7 +15,7 @@ logging.basicConfig(
 )
 
 
-def load_config(config_path: Path = None) -> dict:
+def load_config(config_path: Path | None = None) -> dict:
     if config_path is None:
         config_path = Path(__file__).parent.parent / "config.yaml"
     with open(config_path) as f:
@@ -30,7 +30,6 @@ def main():
     parser.add_argument("--data-path", type=Path, default=None)
     parser.add_argument("--output-dir", type=Path, default=None)
     args = parser.parse_args()
-
     config = load_config(args.config)
     output_dir = (
         Path(args.output_dir)
@@ -38,7 +37,6 @@ def main():
         else Path(config["output"]["figures_dir"])
     )
     output_dir.mkdir(exist_ok=True)
-
     if args.data_path and args.data_path.exists():
         df = pl.read_csv(args.data_path)
         data = df[:, 0].cast(pl.Float64).rename("value")
@@ -55,7 +53,6 @@ def main():
         n_iterations=config["model"]["n_iterations"],
         horizon=config["model"]["horizon"],
     )
-
     metrics = calculate_iteration_metrics(forecasts, data.to_numpy())
     for m in metrics:
         logging.info(f"Iteration {m['iteration']}: MSE = {m['mse']:.4f}")
@@ -66,7 +63,6 @@ def main():
         "Iterative Time Series Forecasting",
         output_dir / "iteration_results.png",
     )
-
     logging.info(f"Analysis complete. Figures saved to {output_dir}")
 
 

@@ -18,7 +18,6 @@ def iterative_forecast(
     rng = np.random.default_rng(0)
     forecasts = []
     current = data
-
     for _ in range(n_iterations):
         tail = current.tail(horizon).to_numpy()
         forecast = tail + rng.normal(0, 0.1, horizon)
@@ -56,11 +55,9 @@ def plot_iteration_results(
 ):
     colors = ["#D4A574", "#8B6F9E", "#A8C5A0", "#E8A87C", "#95B8D1"]
     historical = data.to_numpy()
-
     if plot:
         fig, ax = plt.subplots(figsize=(10, 6))
         ax.plot(historical, label="Historical Data", color="#4A90A4", linewidth=1.2)
-
         start = len(historical)
         for i, forecast in enumerate(forecasts):
             x = range(start, start + len(forecast))
