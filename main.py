@@ -12,6 +12,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import yaml
+from src.core import (
+    calculate_iteration_metrics,
+    iterative_forecast,
+    plot_iteration_results,
+)
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
@@ -55,10 +60,11 @@ def main():
         )
     else:
         raise ValueError("No data source specified")
-        forecasts = iterative_forecast(
-            data, config["model"]["n_iterations"], config["model"]["horizon"]
-        )
-        metrics = calculate_iteration_metrics(forecasts, data.values)
+
+    forecasts = iterative_forecast(
+        data, config["model"]["n_iterations"], config["model"]["horizon"]
+    )
+    metrics = calculate_iteration_metrics(forecasts, data.values)
     for m in metrics:
         logging.info(f"Iteration {m['iteration']}: MSE = {m['mse']:.4f}")
 

@@ -34,7 +34,7 @@ def calculate_iteration_metrics(
     metrics = []
     for i, forecast in enumerate(forecasts):
         n = min(len(forecast), len(actual))
-        pl.DataFrame(
+        df = pl.DataFrame(
             {
                 "actual": actual[:n].tolist(),
                 "predicted": forecast[:n].tolist(),
@@ -52,6 +52,7 @@ def plot_iteration_results(
     forecasts: list[np.ndarray],
     title: str,
     output_path: Path,
+    plot: bool = False,
 ):
     colors = ["#D4A574", "#8B6F9E", "#A8C5A0", "#E8A87C", "#95B8D1"]
     historical = data.to_numpy()

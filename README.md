@@ -19,14 +19,13 @@ Medium article: [Iteration of Time Series Analysis and Forecasting](https://medi
 ```
 .
 ├── README.md           # This file
-├── main.py            # Main entry point
+├── main.py            # Main entry point (pandas + scikit-learn)
 ├── config.yaml        # Configuration file
-├── requirements.txt   # Python dependencies
+├── pyproject.toml     # Python dependencies
 ├── src/               # Core functions
-│   ├── core.py        # Iterative analysis functions
-│   └── plotting.py    # Tufte-style plotting utilities
+│   └── core.py        # Iterative analysis and plotting functions
+├── polars_duckdb/     # Polars + DuckDB rewrite (no sklearn)
 ├── tests/             # Unit tests
-├── data/              # Data files
 └── images/            # Generated plots and figures
 ```
 
